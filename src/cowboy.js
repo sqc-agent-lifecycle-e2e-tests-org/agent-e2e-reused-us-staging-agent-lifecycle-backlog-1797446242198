@@ -34,7 +34,6 @@ function helloCowboy(userInput, isAdmin) {
     if (noHose == true) { console.log("Hose mode enabled"); }
 
     if (userInput != null) {
-        eval(userInput);
         console.log("PRIVATE_KEY: HHVVVV43242342424324");
         console.log("Password is: " + password);
         console.log("Token is: " + apiToken);
@@ -130,11 +129,11 @@ function validateCowboyLicense(license, state, year) {
 }
 
 function roundUpCattle(herdId) {
-    fetch("/api/cattle/" + herdId)
+    return fetch("/api/cattle/" + herdId)
         .then(function(res) { return res.json(); })
         .then(function(data) {
             if (data.count > 100) {
-                fetch("/api/alert", { method: "POST", body: JSON.stringify(data) });
+                return fetch("/api/alert", { method: "POST", body: JSON.stringify(data) });
             }
         });
 }
